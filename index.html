@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR-Экосистема Будущего | AI Recruiting 3.0</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #000000; 
+            --text-light: #e2e8f0;
+            --gold-light: #FBF5B7;
+            --gold-mid: #BF953F;
+            --gold-dark: #AA771C;
+            --neon-cyan: #00f3ff;
+            --neon-purple: #bc13fe;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-light);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        .neon-orb {
+            position: absolute; border-radius: 50%; filter: blur(150px);
+            z-index: -1; opacity: 0.15;
+            animation: pulse-orb 20s infinite alternate ease-in-out;
+        }
+        .orb-1 { top: -10%; left: -10%; width: 600px; height: 600px; background: var(--gold-mid); }
+        .orb-2 { top: 50%; right: -15%; width: 500px; height: 500px; background: var(--neon-purple); animation-delay: -5s; }
+        .orb-3 { bottom: -10%; left: 10%; width: 700px; height: 700px; background: var(--neon-cyan); animation-delay: -10s; }
+
+        @keyframes pulse-orb {
+            0% { transform: scale(1) translate(0, 0); opacity: 0.1; }
+            100% { transform: scale(1.1) translate(30px, 30px); opacity: 0.25; }
+        }
+
+        h1, h2, h3 { 
+            font-family: 'Space Grotesk', sans-serif; 
+            letter-spacing: 1px; 
+            text-transform: uppercase; 
+        }
+
+        .gold-text {
+            background: linear-gradient(to right, var(--gold-mid), var(--gold-light), var(--gold-dark), var(--gold-light), var(--gold-mid));
+            background-size: 200% auto;
+            color: #000; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section { padding: 120px 0; position: relative; }
+
+        /* Навигация Языков */
+        .top-nav {
+            position: absolute; top: 0; left: 0; width: 100%;
+            padding: 30px 40px; display: flex; justify-content: flex-end;
+            z-index: 100;
+        }
+        .lang-switcher {
+            display: flex; gap: 5px; background: rgba(255, 255, 255, 0.03);
+            padding: 6px; border-radius: 50px; border: 1px solid rgba(191, 149, 63, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        .lang-btn {
+            background: none; border: none; color: #64748b; cursor: pointer;
+            font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; font-weight: 700;
+            padding: 8px 16px; border-radius: 30px; transition: all 0.3s ease;
+        }
+        .lang-btn:hover { color: var(--gold-light); }
+        .lang-btn.active {
+            background: linear-gradient(135deg, var(--gold-mid), var(--gold-dark));
+            color: #000; box-shadow: 0 0 15px rgba(191,149,63,0.4);
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block; padding: 18px 45px; border-radius: 4px;
+            font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem;
+            color: var(--gold-light); background: rgba(0, 0, 0, 0.8);
+            border: 1px solid var(--gold-mid); position: relative;
+            overflow: hidden; transition: all 0.4s ease; cursor: pointer;
+            text-decoration: none; box-shadow: 0 0 20px rgba(191, 149, 63, 0.15);
+        }
+        .btn::before {
+            content: ''; position: absolute; top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(251, 245, 183, 0.2), transparent);
+            transition: all 0.6s ease;
+        }
+        .btn:hover {
+            box-shadow: 0 0 40px rgba(191, 149, 63, 0.5), inset 0 0 15px rgba(191, 149, 63, 0.3);
+            color: #fff; transform: translateY(-3px);
+        }
+        .btn:hover::before { left: 100%; }
+
+        /* Главный Экран */
+        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative;}
+        .hero-content { text-align: center; max-width: 1000px; margin: 0 auto; }
+        .hero-content h1 { font-size: 5.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1px;}
+        .hero-content p { font-size: 1.3rem; color: #94a3b8; margin-bottom: 50px; font-weight: 300; max-width: 800px; margin-left: auto; margin-right: auto;}
+
+        /* Схема Синтеза */
+        .scheme-section { text-align: center; padding: 120px 0; }
+        .scheme-section h2 { margin-bottom: 70px; font-size: 3rem; }
+        .scheme-container { display: flex; justify-content: center; align-items: center; max-width: 900px; margin: 0 auto; flex-wrap: nowrap; }
+        .scheme-node {
+            width: 180px; height: 180px; border-radius: 50%;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            background: var(--bg-deep); border: 2px solid; position: relative; z-index: 2;
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.9); transition: transform 0.4s ease;
+        }
+        .scheme-node:hover { transform: scale(1.05); }
+        .scheme-node .icon { font-size: 2.5rem; margin-bottom: 10px; }
+        .scheme-node .title { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; font-weight: 700; text-transform: uppercase;}
+        .scheme-node .desc { font-size: 0.75rem; color: #64748b; font-family: 'Montserrat', sans-serif; margin-top: 5px; }
+        .node-human { border-color: var(--gold-mid); box-shadow: 0 0 40px rgba(191, 149, 63, 0.15); color: var(--gold-light); }
+        .node-ai { border-color: var(--neon-cyan); box-shadow: 0 0 40px rgba(0, 243, 255, 0.2); color: var(--neon-cyan); }
+        .node-result { border-color: var(--neon-purple); box-shadow: 0 0 40px rgba(188, 19, 254, 0.2); color: #fff; }
+
+        .scheme-line { height: 2px; width: 120px; background: rgba(255, 255, 255, 0.05); position: relative; overflow: hidden; margin: 0 -5px; z-index: 1; }
+        .scheme-line::after {
+            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, #fff, transparent); animation: data-flow 2s infinite linear;
+        }
+        .line-1::after { background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent); }
+        .line-2::after { background: linear-gradient(90deg, transparent, var(--neon-purple), transparent); }
+        @keyframes data-flow { 0% { left: -100%; } 100% { left: 200%; } }
+
+        /* Блоки экосистемы */
+        .split-block { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; margin-bottom: 180px; }
+        .split-block.reverse { direction: rtl; }
+        .split-block.reverse > * { direction: ltr; }
+        .split-text h2 { font-size: 3rem; margin-bottom: 25px; color: #fff; }
+        .split-text p { font-size: 1.15rem; color: #94a3b8; margin-bottom: 30px; font-weight: 400; }
+        .split-text ul { list-style: none; margin-bottom: 45px; }
+        .split-text ul li { margin-bottom: 20px; padding-left: 30px; position: relative; font-size: 1.05rem; color: #cbd5e1; }
+        .split-text ul li::before { content: '⬦'; position: absolute; left: 0; color: var(--gold-mid); font-size: 1.2rem; top: -2px; }
+        
+        /* 3D Обертка для визуалов */
+        .visual-wrapper {
+            position: relative; border-radius: 16px; padding: 1px;
+            background: linear-gradient(135deg, rgba(191, 149, 63, 0.4), rgba(0, 243, 255, 0.2), rgba(188, 19, 254, 0.2));
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 1);
+            transform-style: preserve-3d;
+            will-change: transform;
+            cursor: pointer;
+        }
+        
+        .visual-inner {
+            background: #050508; border-radius: 15px; overflow: hidden; 
+            height: 480px; display: flex; justify-content: center; align-items: center; position: relative;
+            transform: translateZ(20px);
+        }
+
+        .reveal-up { opacity: 0; transform: translateY(60px); transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .reveal-up.active { opacity: 1; transform: translateY(0); }
+
+        /* Бегущая строка */
+        .ticker-wrap {
+            width: 100%; overflow: hidden; background: rgba(10, 10, 12, 0.8);
+            border-top: 1px solid rgba(191, 149, 63, 0.2); border-bottom: 1px solid rgba(191, 149, 63, 0.2);
+            padding: 20px 0; backdrop-filter: blur(10px); display: flex;
+        }
+        .ticker { display: flex; white-space: nowrap; animation: ticker-anim 35s linear infinite; }
+        .ticker-item {
+            font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; color: var(--gold-mid);
+            margin: 0 40px; text-transform: uppercase; letter-spacing: 2px; display: flex; align-items: center;
+        }
+        .ticker-item span { color: var(--neon-cyan); margin: 0 40px; font-size: 1.5rem; }
+        @keyframes ticker-anim { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* ВИЗУАЛ 1: Архитектор Резюме */
+        .cyber-scanner {
+            position: relative; width: 85%; height: 85%; display: flex; justify-content: center; align-items: center;
+            background: rgba(0, 243, 255, 0.01); border: 1px solid rgba(0, 243, 255, 0.1); border-radius: 12px; box-shadow: inset 0 0 40px rgba(0, 243, 255, 0.03);
+            transform: translateZ(30px);
+        }
+        .hud-corner { position: absolute; width: 30px; height: 30px; border: 2px solid var(--neon-cyan); opacity: 0.6; }
+        .top-left { top: 15px; left: 15px; border-right: none; border-bottom: none; }
+        .top-right { top: 15px; right: 15px; border-left: none; border-bottom: none; }
+        .bottom-left { bottom: 15px; left: 15px; border-right: none; border-top: none; }
+        .bottom-right { bottom: 15px; right: 15px; border-left: none; border-top: none; }
+
+        .hologram-resume {
+            width: 75%; height: 85%; padding: 30px 25px; position: relative;
+            border: 1px solid rgba(191, 149, 63, 0.2); background: rgba(191, 149, 63, 0.03); display: flex; flex-direction: column;
+        }
+        .res-header { display: flex; align-items: center; margin-bottom: 30px; }
+        .res-avatar { width: 50px; height: 50px; border-radius: 50%; border: 2px solid var(--gold-mid); margin-right: 15px; opacity: 0; animation: build-up 5s infinite; }
+        .res-line { background: var(--gold-mid); border-radius: 2px; opacity: 0; animation: build-up 5s infinite; }
+        @keyframes build-up { 0% { opacity: 0; transform: translateX(-20px); } 15%, 80% { opacity: 1; transform: translateX(0); } 100% { opacity: 0; transform: translateY(-10px); } }
+        
+        .ats-laser { position: absolute; top: 0; left: -10%; width: 120%; height: 2px; background: var(--neon-cyan); box-shadow: 0 0 20px 3px var(--neon-cyan); animation: scan-filter 5s infinite ease-in-out; z-index: 10; }
+        @keyframes scan-filter { 0% { top: 0; opacity: 0; } 20% { opacity: 1; } 50% { top: 100%; opacity: 1; } 60%, 100% { top: 100%; opacity: 0; } }
+
+        /* ВИЗУАЛ 2: Психолог Миро */
+        .psy-core { position: relative; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; transform: translateZ(30px); }
+        .neuro-ring { position: absolute; border-radius: 50%; border: 1px dashed var(--neon-purple); animation: spin 25s linear infinite; opacity: 0.3; }
+        .ring-1 { width: 250px; height: 250px; border: 2px dashed rgba(188, 19, 254, 0.4); animation-direction: reverse; }
+        .ring-2 { width: 340px; height: 340px; border: 1px solid rgba(0, 243, 255, 0.2); }
+        .mac-card { position: absolute; width: 85px; height: 130px; border-radius: 8px; border: 1px solid rgba(191, 149, 63, 0.5); background: rgba(191, 149, 63, 0.05); backdrop-filter: blur(5px); box-shadow: 0 0 30px rgba(188, 19, 254, 0.2); display: flex; justify-content: center; align-items: center; }
+        .mac-card::after { content: '✧'; color: var(--gold-light); font-size: 2rem; opacity: 0.5; }
+        .card-left { transform: translateX(-100px) rotate(-15deg); animation: float-card 5s ease-in-out infinite; }
+        .card-center { transform: translateY(-20px) scale(1.1); border-color: var(--neon-cyan); box-shadow: 0 0 40px rgba(0, 243, 255, 0.2); animation: float-card 5s ease-in-out infinite 1.5s; z-index: 2; }
+        .card-right { transform: translateX(100px) rotate(15deg); animation: float-card 5s ease-in-out infinite 0.7s; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        @keyframes float-card { 0%, 100% { margin-top: 0; } 50% { margin-top: -15px; } }
+
+        /* ВИЗУАЛ 3: Сеть */
+        .network-core { position: relative; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; transform: translateZ(30px); }
+        .net-hub { position: absolute; width: 65px; height: 65px; border-radius: 50%; background: var(--gold-mid); box-shadow: 0 0 50px rgba(191, 149, 63, 0.4); animation: pulse-hub 4s infinite; z-index: 3; display: flex; justify-content: center; align-items: center; }
+        .net-hub::after { content: '3.0'; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #000; font-size: 1.2rem;}
+        .net-node { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--neon-cyan); box-shadow: 0 0 20px var(--neon-cyan); }
+        .node-1 { top: 20%; left: 20%; animation: pulse-hub 3s infinite 0.5s; }
+        .node-2 { top: 25%; right: 25%; animation: pulse-hub 3s infinite 1s; }
+        .node-3 { bottom: 20%; left: 30%; animation: pulse-hub 3s infinite 1.5s; }
+        .node-4 { bottom: 25%; right: 20%; animation: pulse-hub 3s infinite 2s; }
+        .net-line { position: absolute; background: rgba(0, 243, 255, 0.15); transform-origin: left center; z-index: 1; }
+        .nl-1 { top: 50%; left: 50%; width: 160px; height: 1px; transform: rotate(-135deg); }
+        .nl-2 { top: 50%; left: 50%; width: 150px; height: 1px; transform: rotate(-45deg); }
+        .nl-3 { top: 50%; left: 50%; width: 140px; height: 1px; transform: rotate(120deg); }
+        .nl-4 { top: 50%; left: 50%; width: 170px; height: 1px; transform: rotate(45deg); }
+        .data-packet { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 15px #fff; top: -2.5px; animation: travel 2.5s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+        @keyframes travel { 0% { left: 0; opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+        @keyframes pulse-hub { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.05); opacity: 1; } }
+
+        @media (max-width: 992px) {
+            .hero-content h1 { font-size: 3.5rem; }
+            .top-nav { padding: 15px; justify-content: center; }
+            .split-block { grid-template-columns: 1fr; gap: 50px; text-align: center; }
+            .split-block.reverse { direction: ltr; }
+            .split-text ul li { text-align: left; }
+            .scheme-container { flex-direction: column; }
+            .scheme-line { width: 2px; height: 50px; margin: 0; }
+            .scheme-line::after { width: 100%; height: 50%; background: linear-gradient(180deg, transparent, #fff, transparent); animation: data-flow-vertical 2s infinite linear; }
+            @keyframes data-flow-vertical { 0% { top: -100%; } 100% { top: 200%; } }
+            .visual-inner { height: 350px; }
+            .cyber-scanner { transform: scale(0.85); transform: translateZ(10px); }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-nav">
+        <div class="lang-switcher">
+            <button class="lang-btn active" onclick="switchLang(this, 'ru')">RU</button>
+            <button class="lang-btn" onclick="switchLang(this, 'en')">EN</button>
+            <button class="lang-btn" onclick="switchLang(this, 'zh')">ZH</button>
+        </div>
+    </header>
+
+    <div class="neon-orb orb-1"></div>
+    <div class="neon-orb orb-2"></div>
+    <div class="neon-orb orb-3"></div>
+
+    <section class="hero">
+        <div class="container hero-content reveal-up">
+            <h1 class="gold-text" data-i18n="hero_title">HR-Экосистема Будущего</h1>
+            <p data-i18n="hero_desc">Искусственный интеллект премиум-класса для осознанного найма, построения карьеры и абсолютного ментального баланса.</p>
+            <a href="#ecosystem" class="btn" data-i18n="btn_access">Открыть доступ</a>
+        </div>
+    </section>
+
+    <!-- Бегущая строка -->
+    <div class="ticker-wrap">
+        <div class="ticker">
+            <div class="ticker-item"><span data-i18n="tic_1">Арт-терапия</span> <span>✦</span></div>
+            <div class="ticker-item"><span data-i18n="tic_2">МАК-карты</span> <span>✦</span></div>
+            <div class="ticker-item"><span data-i18n="tic_3">Голосовой ИИ</span> <span>✦</span></div>
+            <div class="ticker-item"><span data-i18n="tic_4">Обход ATS-фильтров</span> <span>✦</span></div>
+            <div class="ticker-item"><span data-i18n="tic_5">Таро Юнга</span> <span>✦</span></div>
+            <div class="ticker-item"><span data-i18n="tic_6">Cover Letter</span> <span>✦</span></div>
+            <!-- Дубликат для бесконечной прокрутки -->
+            <div class="ticker-item"><span data-i18n="tic_1">Арт-терапия</span> <span>✦</span></div>
+            <div class="ticker-item"><span data-i18n="tic_2">МАК-карты</span> <span>✦</span></div>
+            <div class="ticker-item"><span data-i18n="tic_3">Голосовой ИИ</span> <span>✦</span></div>
+            <div class="ticker-item"><span data-i18n="tic_4">Обход ATS-фильтров</span> <span>✦</span></div>
+            <div class="ticker-item"><span data-i18n="tic_5">Таро Юнга</span> <span>✦</span></div>
+            <div class="ticker-item"><span data-i18n="tic_6">Cover Letter</span> <span>✦</span></div>
+        </div>
+    </div>
+
+    <section class="scheme-section container reveal-up">
+        <h2><span class="gold-text" data-i18n="scheme_title_1">Синтез</span> <span data-i18n="scheme_title_2">Эмоций и Алгоритмов</span></h2>
+        <div class="scheme-container">
+            <div class="scheme-node node-human">
+                <div class="icon">🧠</div><div class="title" data-i18n="node_human">Человек</div><div class="desc" data-i18n="desc_human">Потенциал и цели</div>
+            </div>
+            <div class="scheme-line line-1"></div>
+            <div class="scheme-node node-ai">
+                <div class="icon">⚙️</div><div class="title" data-i18n="node_ai">Нейросети</div><div class="desc" data-i18n="desc_ai">Глубокий анализ</div>
+            </div>
+            <div class="scheme-line line-2"></div>
+            <div class="scheme-node node-result">
+                <div class="icon">🚀</div><div class="title" data-i18n="node_syn">Синергия</div><div class="desc" data-i18n="desc_syn">Карьера и баланс</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ecosystem" class="section container">
+        
+        <div class="split-block">
+            <!-- Блок с 3D анимацией -->
+            <div class="visual-wrapper reveal-up 3d-card">
+                <div class="visual-inner">
+                    <div class="cyber-scanner">
+                        <div class="hud-corner top-left"></div><div class="hud-corner top-right"></div>
+                        <div class="hud-corner bottom-left"></div><div class="hud-corner bottom-right"></div>
+                        <div class="hologram-resume">
+                            <div class="res-header">
+                                <div class="res-avatar"></div>
+                                <div style="flex-grow: 1;"><div class="res-line" style="width: 80%; height: 10px; margin-bottom: 8px;"></div><div class="res-line" style="width: 50%; height: 6px;"></div></div>
+                            </div>
+                            <div class="res-line" style="width: 100%; height: 6px; margin-bottom: 15px;"></div>
+                            <div class="res-line" style="width: 90%; height: 6px; margin-bottom: 15px;"></div>
+                            <div class="res-line" style="width: 70%; height: 6px; margin-bottom: auto;"></div>
+                            <div class="ats-laser"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="split-text reveal-up" style="transition-delay: 0.2s;">
+                <h2><span class="gold-text" data-i18n="arch_1">Архитектор</span> <span data-i18n="arch_2">Резюме</span></h2>
+                <p data-i18n="arch_desc">Элитный инструмент для обхода корпоративных ATS-фильтров. Ваш персональный карьерный стратег, создающий безупречные профили.</p>
+                <ul>
+                    <li data-i18n="arch_li1">Адаптация под вакансию за 10 секунд</li>
+                    <li data-i18n="arch_li2">Генерация продающих сопроводительных писем</li>
+                </ul>
+                <a href="https://t.me/ArchitectResumeBot" target="_blank" class="btn" data-i18n="btn_ai">Запустить AI</a>
+            </div>
+        </div>
+
+        <div class="split-block reverse">
+            <!-- Блок с 3D анимацией -->
+            <div class="visual-wrapper reveal-up 3d-card">
+                <div class="visual-inner">
+                    <div class="psy-core">
+                        <div class="neuro-ring ring-1"></div><div class="neuro-ring ring-2"></div>
+                        <div class="mac-card card-left"></div><div class="mac-card card-center"></div><div class="mac-card card-right"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="split-text reveal-up" style="transition-delay: 0.2s;">
+                <h2><span class="gold-text" data-i18n="miro_1">Миро</span> <span data-i18n="miro_2">ИИ Психолог</span></h2>
+                <p data-i18n="miro_desc">Ваш приватный кабинет ментального здоровья. Передовые алгоритмы эмпатии, облаченные в безупречный интерфейс.</p>
+                <ul>
+                    <li data-i18n="miro_li1">Приватный голосовой режим 24/7</li>
+                    <li data-i18n="miro_li2">МАК-карты и Таро (по Юнгу)</li>
+                </ul>
+                <a href="https://t.me/Psycologi3_bot" target="_blank" class="btn" data-i18n="btn_session">Начать сессию</a>
+            </div>
+        </div>
+
+        <div class="split-block">
+            <!-- Блок с 3D анимацией -->
+            <div class="visual-wrapper reveal-up 3d-card">
+                <div class="visual-inner">
+                    <div class="network-core">
+                        <div class="net-hub"></div>
+                        <div class="net-node node-1"></div><div class="net-node node-2"></div>
+                        <div class="net-line nl-1"><div class="data-packet"></div></div>
+                        <div class="net-line nl-2"><div class="data-packet" style="animation-delay: 0.5s;"></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="split-text reveal-up" style="transition-delay: 0.2s;">
+                <h2><span class="gold-text" data-i18n="rec_1">Рекрутинг</span> <span data-i18n="rec_2">3.0</span></h2>
+                <p data-i18n="rec_desc">Закрытое комьюнити для тех, кто хочет видеть рынок труда насквозь. Синтез технологий и глубокого понимания человеческой природы.</p>
+                <ul>
+                    <li data-i18n="rec_li1">Инсайты для HR и Team Leads</li>
+                    <li data-i18n="rec_li2">Стратегии для кандидатов уровня 30+</li>
+                </ul>
+                <a href="https://t.me/hrtech_career_ai" target="_blank" class="btn" data-i18n="btn_club">Вступить в клуб</a>
+            </div>
+        </div>
+
+    </section>
+
+    <script>
+        // Анимация скролла
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal-up");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 50) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        window.addEventListener("load", reveal);
+
+        // ==========================================
+        // ИНТЕРАКТИВ 3D ПАРАЛЛАКС ОТ МЫШИ
+        // ==========================================
+        const cards = document.querySelectorAll('.\\33 d-card');
+        
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left; 
+                const y = e.clientY - rect.top;  
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = ((y - centerY) / centerY) * -8;
+                const rotateY = ((x - centerX) / centerX) * 8;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                card.style.transition = 'none'; 
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+                card.style.transition = 'transform 0.5s ease-out'; 
+            });
+            
+            card.addEventListener('mouseenter', () => {
+                card.style.transition = 'transform 0.1s ease-out';
+            });
+        });
+
+        // ==========================================
+        // БАЗА ПЕРЕВОДОВ (СЛОВАРЬ)
+        // ==========================================
+        const translations = {
+            ru: {
+                hero_title: "HR-Экосистема Будущего", hero_desc: "Искусственный интеллект премиум-класса для осознанного найма, построения карьеры и абсолютного ментального баланса.", btn_access: "Открыть доступ",
+                scheme_title_1: "Синтез", scheme_title_2: "Эмоций и Алгоритмов", node_human: "Человек", desc_human: "Потенциал и цели", node_ai: "Нейросети", desc_ai: "Глубокий анализ", node_syn: "Синергия", desc_syn: "Карьера и баланс",
+                arch_1: "Архитектор", arch_2: "Резюме", arch_desc: "Элитный инструмент для обхода корпоративных ATS-фильтров. Ваш персональный карьерный стратег, создающий безупречные профили.", arch_li1: "Адаптация под вакансию за 10 секунд", arch_li2: "Генерация продающих сопроводительных писем", btn_ai: "Запустить AI",
+                miro_1: "Миро", miro_2: "ИИ Психолог", miro_desc: "Ваш приватный кабинет ментального здоровья. Передовые алгоритмы эмпатии, облаченные в безупречный интерфейс.", miro_li1: "Приватный голосовой режим 24/7", miro_li2: "МАК-карты и Таро (по Юнгу)", btn_session: "Начать сессию",
+                rec_1: "Рекрутинг", rec_2: "3.0", rec_desc: "Закрытое комьюнити для тех, кто хочет видеть рынок труда насквозь. Синтез технологий и глубокого понимания человеческой природы.", rec_li1: "Инсайты для HR и Team Leads", rec_li2: "Стратегии для кандидатов уровня 30+", btn_club: "Вступить в клуб",
+                tic_1: "Арт-терапия", tic_2: "МАК-карты", tic_3: "Голосовой ИИ", tic_4: "Обход ATS-фильтров", tic_5: "Таро Юнга", tic_6: "Cover Letter"
+            },
+            en: {
+                hero_title: "Future HR Ecosystem", hero_desc: "Premium artificial intelligence for conscious hiring, career building, and absolute mental balance.", btn_access: "Get Access",
+                scheme_title_1: "Synthesis", scheme_title_2: "of Emotions and AI", node_human: "Human", desc_human: "Potential and goals", node_ai: "Neural Networks", desc_ai: "Deep analysis", node_syn: "Synergy", desc_syn: "Career and balance",
+                arch_1: "Resume", arch_2: "Architect", arch_desc: "Elite tool to bypass corporate ATS filters. Your personal career strategist creating flawless profiles.", arch_li1: "Adaptation to vacancies in 10 seconds", arch_li2: "Generating high-converting cover letters", btn_ai: "Launch AI",
+                miro_1: "Miro", miro_2: "AI Psychologist", miro_desc: "Your private mental health sanctuary. Advanced empathy algorithms wrapped in a flawless interface.", miro_li1: "Private voice mode 24/7", miro_li2: "Metaphorical cards and Tarot (Jungian)", btn_session: "Start Session",
+                rec_1: "Recruiting", rec_2: "3.0", rec_desc: "A closed community for those who want to see through the job market. Synthesis of technology and human nature.", rec_li1: "Insights for HR and Team Leads", rec_li2: "Strategies for 30+ level candidates", btn_club: "Join the Club",
+                tic_1: "Art Therapy", tic_2: "MAC Cards", tic_3: "Voice AI", tic_4: "Bypass ATS Filters", tic_5: "Jungian Tarot", tic_6: "Cover Letter Gen"
+            },
+            zh: {
+                hero_title: "未来人力资源生态系统", hero_desc: "优质人工智能，用于有意识的招聘、职业建设和绝对的心理平衡。", btn_access: "获取访问权限",
+                scheme_title_1: "融合", scheme_title_2: "情感与算法", node_human: "人类", desc_human: "潜力和目标", node_ai: "神经网络", desc_ai: "深度分析", node_syn: "协同", desc_syn: "职业与平衡",
+                arch_1: "简历", arch_2: "架构师", arch_desc: "绕过企业ATS过滤器的精英工具。您个人的职业战略家，创建完美的个人资料。", arch_li1: "10秒内适应职位空缺", arch_li2: "生成高转化率的求职信", btn_ai: "启动 AI",
+                miro_1: "Miro", miro_2: "AI 心理学家", miro_desc: "您的私人心理健康庇护所。封装在完美界面中的高级同理心算法。", miro_li1: "24/7 隐私语音模式", miro_li2: "隐喻卡和塔罗牌 (荣格心理学)", btn_session: "开始会话",
+                rec_1: "招聘", rec_2: "3.0", rec_desc: "一个封闭的社区，适合那些想看透就业市场的人。技术与人性的结合。", rec_li1: "给HR和团队负责人的见解", rec_li2: "30岁以上候选人的策略", btn_club: "加入俱乐部",
+                tic_1: "艺术治疗", tic_2: "隐喻卡", tic_3: "语音AI", tic_4: "绕过ATS过滤器", tic_5: "荣格塔罗", tic_6: "求职信生成"
+            }
+        };
+
+        function switchLang(selectedBtn, lang) {
+            const buttons = document.querySelectorAll('.lang-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            selectedBtn.classList.add('active');
+
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    element.style.transition = "opacity 0.2s ease";
+                    element.style.opacity = 0;
+                    setTimeout(() => {
+                        element.innerText = translations[lang][key];
+                        element.style.opacity = 1;
+                    }, 200);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
